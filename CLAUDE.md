@@ -11,9 +11,12 @@ Repository: `zahlenhelfer/marp-gh-demo`
 ## Repository Structure
 
 ```
+.github/workflows/
+  └── render-slides.yml  # GitHub Action to auto-generate PDFs
 slides/
-  ├── slide.md      # Marp presentation source files
-  └── assets/       # Images and other presentation assets
+  ├── slide.md           # Marp presentation source files
+  └── assets/            # Images and other presentation assets
+pdf/                     # Auto-generated PDFs (created by GitHub Action)
 ```
 
 ## Working with Marp Slides
@@ -71,5 +74,15 @@ marp slides/slide.md -o output.pptx
 - `gaia` - Modern, clean theme (currently used)
 - `uncover` - Minimalist theme
 - Custom themes can be defined with CSS
+
+## Automated PDF Generation
+
+The repository includes a GitHub Action workflow (`.github/workflows/render-slides.yml`) that automatically:
+- Triggers on every commit that modifies files in `slides/`
+- Converts all `.md` files in the `slides/` directory to PDF using Marp CLI
+- Saves the generated PDFs to the `pdf/` directory
+- Commits the PDFs back to the repository
+
+PDFs are automatically regenerated whenever slide files are modified, ensuring they stay in sync with the source.
 
 Reference: https://marp.app/

@@ -1,0 +1,52 @@
+name: Render Marp Slides to PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'slides/**/*.md'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Marp CLI
+        run: npm install -g @marp-team/marp-cli
+
+      - name: Create PDF directory
+        run: mkdir -p pdf
+
+      - name: Render slides to PDF
+        run: |
+          for slide in slides/*.md; do
+            if [ -f "$slide" ]; then
+              filename=$(basename "$slide" .md)
+              marp "$slide" --pdf -o "pdf/${filename}.pdf"
+              echo "Rendered: $slide -> pdf/${filename}.pdf"
+            fi
+          done
+
+      - name: Commit and push PDFs
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add pdf/
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Auto-generate PDFs from slides [skip ci]"
+            git push
+          fi
