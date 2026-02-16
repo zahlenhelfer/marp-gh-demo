@@ -11,6 +11,7 @@ backgroundImage: url('https://marp.app/assets/hero-background.svg')
 # **Marp**
 
 Markdown Presentation Ecosystem
+Version 1.0
 
 https://marp.app/
 
